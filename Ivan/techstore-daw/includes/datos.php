@@ -10,6 +10,7 @@ $usuarios_base = [
 // TODO (UT3): Definir el array multidimensional $catalogo_base indexado por ID ('P01', 'P02', ...)
 // Campos por producto: 'nombre', 'categoria' ('Procesadores', 'Graficas', 'Perifericos'), 'precio' (float), 'stock' (int)
 $catalogo_base = [
+    // ejemplos de productos, pide mínimo 6
     'P01' => ['nombre' => 'Procesador Intel i9', 'categoria' => 'Procesadores', 'precio' => 499.99, 'stock' => 10],
     'P02' => ['nombre' => 'Tarjeta Gráfica NVIDIA RTX 5080', 'categoria' => 'Graficas', 'precio' => 699.99, 'stock' => 5],
     'P03' => ['nombre' => 'Ratón Gaming Logitech G502', 'categoria' => 'Perifericos', 'precio' => 79.99, 'stock' => 20],
@@ -20,6 +21,8 @@ $catalogo_base = [
 
 // TODO (UT3/UT4): Definir array asociativo $textos para soporte multi-idioma ('es' y 'en')
 $textos = [
+
+//array de arrays (español, inglés con las claves de cada uno en su respectivo idioma)
     'es' => [
         'bienvenida' => 'Bienvenido/a',
         'catalogo' => 'Catálogo',

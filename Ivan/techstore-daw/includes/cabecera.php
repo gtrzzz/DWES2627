@@ -1,8 +1,18 @@
 <?php
 // TODO (UT4): Leer cookies 'idioma' (por defecto 'es'), 'tema' (por defecto 'claro') y 'visitas'
-$idioma = 'es';
-$tema = 'claro';
-$visitas = 1;
+
+$idioma = $_COOKIE['idioma'] ?? 'es';
+$tema = $_COOKIE['tema'] ?? 'claro';
+$visitas = (int) ($_COOKIE['visitas'] ?? 1); //pongo por defecto 1 para que no de error (aunque se entiende que si no hay cookie, es la primera visita y debería ser 0)
+
+// las cookies las puede cambiar el usuario desde el navegador, así que solo acepto los valores válidos
+if (!in_array($idioma, ['es', 'en'], true)) {
+    $idioma = 'es';
+}
+if (!in_array($tema, ['claro', 'oscuro'], true)) {
+    $tema = 'claro';
+}
+
 $t = $textos[$idioma];
 ?>
 <!DOCTYPE html>
@@ -23,12 +33,14 @@ $t = $textos[$idioma];
 
     <nav>
         <!-- TODO (UT4): Enlaces o botones para cambiar cookie de idioma (es/en), tema (claro/oscuro) y resetear cookies -->
-        <a href="catalogo.php?lang=es">ES</a>
-        <a href="catalogo.php?lang=en">EN</a>
-        <a href="catalogo.php?tema=claro">☀️</a>
-        <a href="catalogo.php?tema=oscuro">🌙</a>
-        <a href="catalogo.php?reset_cookies=1">Reset Cookies</a>
-        |
+
+        <!-- creo botones para cambiar idioma, tema y resetear cookies, antes estaba solo con enlaces pero lo pongo más visual -->
+        
+        <button type="button"><a href="catalogo.php?lang=es">ES</a></button>
+        <button type="button"><a href="catalogo.php?lang=en">EN</a></button>
+        <button type="button"><a href="catalogo.php?tema=claro">☀️</a></button>
+        <button type="button"><a href="catalogo.php?tema=oscuro">🌙</a></button>
+        <button type="button"><a href="catalogo.php?reset_cookies=1">Reiniciar Cookies</a></button>
         <a href="catalogo.php"><?php echo $t['catalogo']; ?></a>
         <a href="carrito.php"><?php echo $t['carrito']; ?> (<?php echo isset($_SESSION['carrito']) ? array_sum($_SESSION['carrito']) : 0; ?>)</a>
         
