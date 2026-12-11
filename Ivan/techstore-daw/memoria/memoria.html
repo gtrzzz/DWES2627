@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Memoria TechStore DAW</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 10.5pt; line-height: 1.4; color: #1d1d1f; margin: 0; }
+  h1 { font-size: 17pt; margin: 0 0 2px; }
+  h2 { font-size: 12.5pt; margin: 0 0 6px; padding-bottom: 3px; border-bottom: 2px solid #2b6cb0; color: #2b6cb0; }
+  .meta { color: #555; font-size: 9.5pt; margin-bottom: 10px; }
+  p { margin: 0 0 6px; }
+  code { font-family: Menlo, monospace; font-size: 9pt; background: #f1f3f5; padding: 0 3px; border-radius: 3px; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  figure { margin: 6px 0 10px; }
+  figure img { display: block; width: 100%; max-height: 54mm; object-fit: contain; border: 1px solid #ccc; }
+  .tall img { max-height: 88mm; }
+  figcaption { font-size: 9pt; color: #444; margin-top: 3px; }
+  .falta { border: 2px dashed #c53030; color: #c53030; height: 40mm; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 9.5pt; padding: 8px; }
+  .row { display: flex; gap: 10px; }
+  .row figure { flex: 1; }
+</style>
+</head>
+<body>
+
+<!-- PÁGINA 1: COOKIES -->
+<section class="page">
+  <h1>Memoria – TechStore DAW (UT3 + UT4)</h1>
+  <div class="meta">Iván Gutiérrez Mateos · 2º DAW · Desarrollo Web en Entorno Servidor · Rama <code>ivan-techstore</code></div>
+
+  <h2>1. Cookies: creación, modificación y borrado</h2>
+  <p>Al hacer login se crea <code>ultimo_usuario</code>. Al entrar en <code>catalogo.php</code> se crea <code>visitas</code>, que se incrementa con un casting <code>(int)</code> en cada visita. Las cookies <code>idioma</code> (<code>es</code>/<code>en</code>) y <code>tema</code> (<code>claro</code>/<code>oscuro</code>) se crean desde los botones de la cabecera. Todas duran 7 días y usan <code>path = '/'</code>. El botón "Reiniciar Cookies" las caduca con una fecha pasada.</p>
+
+  <figure>
+    <img src="capturas/01_cookies_creadas.png" alt="" onerror="this.outerHTML='<div class=falta>FALTA capturas/01_cookies_creadas.png</div>'">
+    <figcaption><b>Fig. 1. Creación:</b> cookies de <code>localhost</code> (leídas con el protocolo de DevTools) después del login y de elegir <code>es</code> y <code>claro</code>. Todas caducan a los 7 días con path <code>/</code>; <code>PHPSESSID</code> es de sesión.</figcaption>
+  </figure>
+  <figure>
+    <img src="capturas/02_cookies_modificadas.png" alt="" onerror="this.outerHTML='<div class=falta>FALTA capturas/02_cookies_modificadas.png</div>'">
+    <figcaption><b>Fig. 2. Modificación:</b> <code>idioma=en</code>, <code>tema=oscuro</code> (la interfaz cambia de idioma y de tema) y <code>visitas</code> pasa de 3 a 6.</figcaption>
+  </figure>
+  <figure>
+    <img src="capturas/03_cookies_borradas.png" alt="" onerror="this.outerHTML='<div class=falta>FALTA capturas/03_cookies_borradas.png</div>'">
+    <figcaption><b>Fig. 3. Borrado:</b> después de pulsar "Reiniciar Cookies" desaparecen <code>idioma</code> y <code>tema</code>, y la página vuelve a los valores por defecto. <code>visitas</code> se borra y vuelve a empezar en 1 al recargar el catálogo.</figcaption>
+  </figure>
+</section>
+
+<!-- PÁGINA 2: SESIONES -->
+<section class="page">
+  <h2>2. Sesiones: fichero <code>sess_*</code> antes y después del logout</h2>
+  <p>En el login se regenera el id de la sesión y se guardan en <code>$_SESSION</code> el usuario y su rol, el catálogo (para que los cambios de stock del admin se mantengan durante la sesión), el carrito y el token CSRF. PHP guarda esos datos en un fichero <code>sess_&lt;PHPSESSID&gt;</code> dentro de <code>xampp/temp</code>. Las páginas <code>catalogo.php</code>, <code>carrito.php</code> y <code>admin.php</code> redirigen a <code>index.php?redirigido=true</code> si no hay sesión, y <code>admin.php</code> solo admite el rol <code>admin</code>.</p>
+  <p>En <code>logout.php</code> se vacía <code>$_SESSION</code>, se ejecuta <code>session_destroy()</code>, que borra el fichero del servidor, y se caduca la cookie <code>session_name()</code>.</p>
+
+  <figure class="tall">
+    <img src="capturas/04_sess_antes_logout.png" alt="" onerror="this.outerHTML='<div class=falta>FALTA capturas/04_sess_antes_logout.png</div>'">
+    <figcaption><b>Fig. 4. Antes del logout:</b> el fichero <code>sess_&lt;PHPSESSID&gt;</code> de la sesión activa (resaltado) existe en <code>xampp/xamppfiles/temp/</code> con los datos de la sesión (1,2 kB).</figcaption>
+  </figure>
+  <figure class="tall">
+    <img src="capturas/05_sess_despues_logout.png" alt="" onerror="this.outerHTML='<div class=falta>FALTA capturas/05_sess_despues_logout.png</div>'">
+    <figcaption><b>Fig. 5. Después del logout:</b> el fichero de esa sesión ya no existe. El <code>sess_*</code> nuevo de 0 B lo crea <code>index.php</code> al volver al login con un <code>session_start()</code> vacío.</figcaption>
+  </figure>
+</section>
+
+<!-- PÁGINA 3: CSRF -->
+<section class="page">
+  <h2>3. Protección CSRF en el carrito</h2>
+  <p>En el login se genera <code>$_SESSION['token'] = hash('sha256', random_bytes(32))</code>. El formulario "Confirmar y Pagar Pedido" de <code>carrito.php</code> envía ese token en un campo oculto. Antes de procesar el pedido se compara con el de la sesión usando <code>hash_equals()</code>. Si el token no llega o no coincide, se lanza una excepción y el pedido se bloquea con el mensaje <i>"Token CSRF inválido o ausente"</i>, sin tocar el stock.</p>
+
+  <div class="row">
+    <figure class="tall">
+      <img src="capturas/06_token_alterado.png" alt="" onerror="this.outerHTML='<div class=falta>FALTA capturas/06_token_alterado.png</div>'">
+      <figcaption><b>Fig. 6.</b> El campo <code>token</code> modificado o borrado con el inspector.</figcaption>
+    </figure>
+    <figure class="tall">
+      <img src="capturas/07_pedido_bloqueado.png" alt="" onerror="this.outerHTML='<div class=falta>FALTA capturas/07_pedido_bloqueado.png</div>'">
+      <figcaption><b>Fig. 7.</b> El pedido queda bloqueado por seguridad.</figcaption>
+    </figure>
+  </div>
+
+  <h2>4. Resumen de lo implementado</h2>
+  <p><b>UT3:</b></p>
+  <ul>
+    <li>Arrays multidimensionales de usuarios y de catálogo (6 productos en 3 categorías).</li>
+    <li><code>calcularPrecioConIVA()</code>, con parámetro por defecto.</li>
+    <li><code>actualizarCarrito()</code>, con paso por referencia.</li>
+    <li><code>procesarTotalCarrito()</code>, que recibe un callback.</li>
+    <li><code>try/catch/finally</code> con <code>Exception</code> para el stock y las cantidades no válidas.</li>
+    <li>Todos los datos de entrada se leen con <code>filter_input()</code>.</li>
+    <li>El login se procesa en el mismo fichero con <code>htmlspecialchars($_SERVER['PHP_SELF'])</code>.</li>
+  </ul>
+  <p><b>UT4:</b></p>
+  <ul>
+    <li>Cookies de idioma, tema y visitas.</li>
+    <li>Sesiones con control de acceso por rol.</li>
+    <li>Logout completo.</li>
+    <li>Token CSRF.</li>
+  </ul>
+</section>
+
+</body>
+</html>
