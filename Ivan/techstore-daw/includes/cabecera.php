@@ -1,4 +1,11 @@
 <?php
+/* cargo aquí también datos.php porque $textos está definido ahí, si no, la cabecera por sí sola no lo conoce
+y da "Undefined variable $textos" (en el visual también salía marcado). Con require_once no se carga dos veces
+aunque la página (catalogo, carrito, admin) ya lo haya incluido antes.
+ uso __DIR__ para que la ruta sea siempre desde la carpeta includes, se incluya desde donde se incluya
+*/
+require_once __DIR__ . '/datos.php';
+
 // TODO (UT4): Leer cookies 'idioma' (por defecto 'es'), 'tema' (por defecto 'claro') y 'visitas'
 
 $idioma = $_COOKIE['idioma'] ?? 'es';

@@ -25,7 +25,7 @@ $error = '';
 // TODO (UT3/UT4): Procesar formulario POST para actualizar el stock de un producto en $_SESSION['catalogo']
 // Validar con filter_input y lanzar/capturar excepción si el stock es negativo.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // cambio FILTER_SANITIZE_STRING por FILTER_SANITIZE_SPECIAL_CHARS porque el primero está obsoleto desde PHP 8.1 y saca un aviso
+    // cambio FILTER_SANITIZE_STRING por FILTER_SANITIZE_SPECIAL_CHARS porque el primero está obsoleto desde PHP 8.1 y saca un aviso (en el visual me salía tachado y con un mensaje de obsoleto)
     $idProducto = filter_input(INPUT_POST, 'idProducto', FILTER_SANITIZE_SPECIAL_CHARS);
     $nuevoStock = filter_input(INPUT_POST, 'nuevoStock', FILTER_VALIDATE_INT);
 
